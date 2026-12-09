@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>JanelaAtacarejo</class>
+ <widget class="QMainWindow" name="JanelaAtacarejo">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Atacarejo Bom Preço</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralwidget { background: #f1f4ec; }
+QFrame#frame_menu { background: #a0301f; }
+QFrame#frame_menu QPushButton { color: white; text-align: left; padding: 9px 14px; border: none; background: transparent; font-size: 13px; }
+QFrame#frame_menu QPushButton:hover { background: #b9503f; }
+QLabel#lbl_logo { border: 1px dashed #f3d3cc; color: #f3d3cc; font-size: 10px; }
+QLabel#lbl_nome_loja { color: #f3d3cc; font-size: 10px; }
+QFrame#card_produtos, QFrame#card_vendas, QFrame#card_total, QFrame#frame_cadastro, QFrame#frame_venda { background: white; border: 1px solid #d9ddd2; border-radius: 6px; }
+QPushButton#btn_atalho_produtos, QPushButton#btn_atalho_vendas, QPushButton#btn_cadastrar, QPushButton#btn_adicionar_item, QPushButton#btn_finalizar { background: #a0301f; color: white; border: none; border-radius: 4px; padding: 7px 14px; }
+QPushButton#btn_atalho_produtos:hover, QPushButton#btn_atalho_vendas:hover, QPushButton#btn_cadastrar:hover, QPushButton#btn_adicionar_item:hover, QPushButton#btn_finalizar:hover { background: #b9503f; }
+QPushButton#btn_remover, QPushButton#btn_remover_item, QPushButton#btn_cancelar { background: #e6e8e0; color: #333; border: 1px solid #c9ccc2; border-radius: 4px; padding: 6px 12px; }
+QLineEdit, QComboBox, QSpinBox, QListWidget { background: white; border: 1px solid #c9ccc2; border-radius: 4px; padding: 4px; }</string>
+   </property>
+   <layout class="QHBoxLayout" name="layout_principal">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="frame_menu">
+      <property name="minimumSize">
+       <size>
+        <width>180</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>180</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="layout_menu">
+       <property name="spacing">
+        <number>4</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lbl_logo">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>90</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>LOGO DO GRUPO
+(imagens/logo.png)</string>
+         </property>
+         <property name="scaledContents">
+          <bool>true</bool>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="espaco_logo">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>12</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_menu_inicio">
+         <property name="text">
+          <string>Início</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_menu_produtos">
+         <property name="text">
+          <string>Produtos</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_menu_vendas">
+         <property name="text">
+          <string>Vendas</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="espaco_menu">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_nome_loja">
+         <property name="text">
+          <string>Atacarejo Bom Preço</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stk_paginas">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="pagina_inicio">
+       <layout class="QVBoxLayout" name="layout_inicio">
+        <property name="leftMargin">
+         <number>24</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>24</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lbl_boas_vindas">
+          <property name="styleSheet">
+           <string notr="true">font-size: 22px; font-weight: bold; color: #a0301f;</string>
+          </property>
+          <property name="text">
+           <string>Atacarejo Bom Preço</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_subtitulo_inicio">
+          <property name="styleSheet">
+           <string notr="true">color: #666;</string>
+          </property>
+          <property name="text">
+           <string>Bem-vindo(a)! Escolha Produtos ou Vendas no menu ao lado.</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_cards">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="card_produtos">
+            <layout class="QVBoxLayout" name="layout_card_produtos">
+             <item>
+              <widget class="QLabel" name="lbl_legenda_produtos">
+               <property name="styleSheet">
+                <string notr="true">color: #777; font-size: 11px; border: none;</string>
+               </property>
+               <property name="text">
+                <string>Produtos cadastrados</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lbl_qtd_produtos">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px; font-weight: bold; color: #a0301f; border: none;</string>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="card_vendas">
+            <layout class="QVBoxLayout" name="layout_card_vendas">
+             <item>
+              <widget class="QLabel" name="lbl_legenda_vendas">
+               <property name="styleSheet">
+                <string notr="true">color: #777; font-size: 11px; border: none;</string>
+               </property>
+               <property name="text">
+                <string>Vendas registradas</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lbl_qtd_vendas">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px; font-weight: bold; color: #a0301f; border: none;</string>
+               </property>
+               <property name="text">
+                <string>0</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="card_total">
+            <layout class="QVBoxLayout" name="layout_card_total">
+             <item>
+              <widget class="QLabel" name="lbl_legenda_total">
+               <property name="styleSheet">
+                <string notr="true">color: #777; font-size: 11px; border: none;</string>
+               </property>
+               <property name="text">
+                <string>Total vendido</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lbl_total_vendido_inicio">
+               <property name="styleSheet">
+                <string notr="true">font-size: 26px; font-weight: bold; color: #a0301f; border: none;</string>
+               </property>
+               <property name="text">
+                <string>R$ 0,00</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_atalhos">
+          <property name="styleSheet">
+           <string notr="true">font-weight: bold; color: #a0301f;</string>
+          </property>
+          <property name="text">
+           <string>Atalhos</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_atalhos">
+          <item>
+           <widget class="QPushButton" name="btn_atalho_produtos">
+            <property name="text">
+             <string>+ Cadastrar produto</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_atalho_vendas">
+            <property name="text">
+             <string>+ Nova venda</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="espaco_atalhos">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="espaco_inicio">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pagina_produtos">
+       <layout class="QVBoxLayout" name="layout_produtos">
+        <property name="leftMargin">
+         <number>24</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>24</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lbl_titulo_produtos">
+          <property name="styleSheet">
+           <string notr="true">font-size: 22px; font-weight: bold; color: #a0301f;</string>
+          </property>
+          <property name="text">
+           <string>Produtos</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_corpo_produtos">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="frame_cadastro">
+            <property name="minimumSize">
+             <size>
+              <width>270</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>300</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="layout_cadastro">
+             <item>
+              <widget class="QLabel" name="lbl_cadastrar_produto">
+               <property name="styleSheet">
+                <string notr="true">font-weight: bold; border: none;</string>
+               </property>
+               <property name="text">
+                <string>Cadastrar produto</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QFormLayout" name="form_cadastro">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lbl_codigo">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Código:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txt_codigo">
+                 <property name="placeholderText">
+                  <string>ex.: P01</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lbl_nome">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Nome:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="txt_nome">
+                 <property name="placeholderText">
+                  <string>ex.: Óleo 900 ml</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="lbl_preco">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Preço (R$):</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="txt_preco">
+                 <property name="placeholderText">
+                  <string>ex.: 8,90</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="lbl_tipo">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Tipo:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <layout class="QHBoxLayout" name="layout_tipo">
+                 <item>
+                  <widget class="QRadioButton" name="rad_varejo">
+                   <property name="styleSheet">
+                    <string notr="true">border: none;</string>
+                   </property>
+                   <property name="text">
+                    <string>Varejo</string>
+                   </property>
+                   <property name="checked">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QRadioButton" name="rad_atacado">
+                   <property name="styleSheet">
+                    <string notr="true">border: none;</string>
+                   </property>
+                   <property name="text">
+                    <string>Atacado</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="lbl_preco_atacado">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Preço atacado (R$):</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QLineEdit" name="txt_preco_atacado">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="placeholderText">
+                  <string>a partir de 6 un.</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_cadastrar">
+               <property name="text">
+                <string>Cadastrar</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="espaco_cadastro">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="layout_lista_produtos">
+            <item>
+             <widget class="QLabel" name="lbl_produtos_cadastrados">
+              <property name="styleSheet">
+               <string notr="true">font-weight: bold;</string>
+              </property>
+              <property name="text">
+               <string>Produtos cadastrados</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="layout_busca">
+              <item>
+               <widget class="QLabel" name="lbl_buscar">
+                <property name="text">
+                 <string>Buscar:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txt_busca">
+                <property name="placeholderText">
+                 <string>digite parte do nome</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QListWidget" name="lst_produtos"/>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_remover">
+              <property name="text">
+               <string>Remover produto selecionado</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="pagina_vendas">
+       <layout class="QVBoxLayout" name="layout_vendas">
+        <property name="leftMargin">
+         <number>24</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>24</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lbl_titulo_vendas">
+          <property name="styleSheet">
+           <string notr="true">font-size: 22px; font-weight: bold; color: #a0301f;</string>
+          </property>
+          <property name="text">
+           <string>Nova venda</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_corpo_vendas">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="frame_venda">
+            <property name="minimumSize">
+             <size>
+              <width>300</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>340</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <layout class="QVBoxLayout" name="layout_venda">
+             <item>
+              <widget class="QLabel" name="lbl_adicionar_item">
+               <property name="styleSheet">
+                <string notr="true">font-weight: bold; border: none;</string>
+               </property>
+               <property name="text">
+                <string>Adicionar item</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QFormLayout" name="form_venda">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lbl_produto">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Produto:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QComboBox" name="cmb_produto"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lbl_quantidade">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Quantidade:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QSpinBox" name="spn_quantidade">
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>1</number>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_adicionar_item">
+               <property name="text">
+                <string>Adicionar item</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QFormLayout" name="form_pagamento">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lbl_pagamento">
+                 <property name="styleSheet">
+                  <string notr="true">border: none;</string>
+                 </property>
+                 <property name="text">
+                  <string>Pagamento:</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QComboBox" name="cmb_pagamento"/>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="lbl_total">
+               <property name="styleSheet">
+                <string notr="true">font-size: 16px; font-weight: bold; color: #a0301f; border: none;</string>
+               </property>
+               <property name="text">
+                <string>Total: R$ 0,00</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="layout_botoes_venda">
+               <item>
+                <widget class="QPushButton" name="btn_finalizar">
+                 <property name="text">
+                  <string>Finalizar venda</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btn_cancelar">
+                 <property name="text">
+                  <string>Cancelar</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="espaco_venda">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="layout_itens">
+            <item>
+             <widget class="QLabel" name="lbl_itens_venda">
+              <property name="styleSheet">
+               <string notr="true">font-weight: bold;</string>
+              </property>
+              <property name="text">
+               <string>Itens da venda</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QListWidget" name="lst_itens"/>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_remover_item">
+              <property name="text">
+               <string>Remover item selecionado</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_total_vendido">
+          <property name="styleSheet">
+           <string notr="true">font-weight: bold; color: #a0301f;</string>
+          </property>
+          <property name="text">
+           <string>Total vendido: R$ 0,00</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
