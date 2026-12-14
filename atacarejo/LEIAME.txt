@@ -1,1 +1,13 @@
-# POO_projeto
+Atacarejo Bom Preço - Projeto Final de POO (Grupo 14, InfoWeb 2V)
+
+Integrantes:
+1. Pegado
+2. Randerson
+3.
+
+Como executar (dentro da pasta atacarejo):
+
+    python -m venv .venv
+    .venv\Scripts\activate          (Linux/macOS: source .venv/bin/activate)
+    pip install -r requirements.txt
+    python main.py
