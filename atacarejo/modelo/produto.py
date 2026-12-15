@@ -1,19 +1,19 @@
-# ABC e abstractmethod servem para criar a classe abstrata
+
 from abc import ABC, abstractmethod
 
 from modelo.excecoes import QuantidadeInvalidaError, ValorInvalidoError
 
 
-# Classe abstrata: não pode ser criada direto, só pelas filhas
+
 class Produto(ABC):
     def __init__(self, codigo, nome, preco):
-        # Atributos privados (__): só a própria classe acessa direto
+        
         self.__codigo = codigo
         self.__nome = nome
-        # Usa o set_preco para já validar o preço
+       
         self.set_preco(preco)
 
-    # Métodos para ler os atributos privados
+    
     def get_codigo(self):
         return self.__codigo
 
@@ -24,40 +24,40 @@ class Produto(ABC):
         return self.__preco
 
     def set_preco(self, novo):
-        # Primeiro testa se é número; só depois compara com zero
+        
         if not isinstance(novo, (int, float)) or novo <= 0:
             raise ValorInvalidoError(novo, f"Preço inválido: {novo}")
-        # Só chega aqui se o preço for válido
+       
         self.__preco = novo
 
-    # Cada filha é obrigada a ter o seu próprio cálculo
+  
     @abstractmethod
     def calcular_valor(self, q):
         pass
 
-    # Cada filha informa o seu tipo
+    
     @abstractmethod
     def tipo(self):
         pass
 
-    # Linha gravada no produtos.txt, com os campos separados por ;
+   
     def para_linha(self):
         return f"{self.__codigo};{self.__nome};{self.__preco};{self.tipo()}"
 
-    # Texto mostrado na tela
+  
     def __str__(self):
-        # Formata com 2 casas e troca o ponto por vírgula
+        
         preco = f"{self.__preco:.2f}".replace(".", ",")
         return f"{self.__codigo} - {self.__nome} - R$ {preco}"
 
 
-# Herança: ProdutoVarejo é um Produto
+
 class ProdutoVarejo(Produto):
     def calcular_valor(self, q):
-        # A quantidade precisa ser um inteiro de no mínimo 1
+        
         if not isinstance(q, int) or q < 1:
             raise QuantidadeInvalidaError(q)
-        # Varejo: preço único
+        
         return self.get_preco() * q
 
     def tipo(self):
