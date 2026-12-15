@@ -235,7 +235,7 @@ janela.btn_atalho_vendas.clicked.connect(lambda: janela.stk_paginas.setCurrentIn
 
 
 janela.rad_varejo.setChecked(True)
-janela.txt_preco_atacado.setEnabled(False)  # só o atacado usa esse campo
+janela.txt_preco_atacado.setEnabled(False)  
 janela.rad_atacado.toggled.connect(janela.txt_preco_atacado.setEnabled)
 janela.btn_cadastrar.clicked.connect(cadastrar_produto)
 janela.txt_busca.textChanged.connect(buscar_produtos)
