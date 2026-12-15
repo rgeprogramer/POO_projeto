@@ -1,5 +1,6 @@
 import sys
 
+from PySide6.QtCore import QFile
 from PySide6.QtGui import QPixmap
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtWidgets import QApplication, QMessageBox  # QMessageBox: avisos de erro
@@ -8,6 +9,8 @@ from modelo.atacarejo import Atacarejo
 from modelo.excecoes import AtacarejoError
 from modelo.produto import ProdutoAtacado, ProdutoVarejo
 from modelo.venda import Venda
+
+from pathlib import Path
 
 
 def atualizar_tela():
@@ -47,9 +50,14 @@ def finalizar_venda():
 def cancelar_venda():
     pass
 
+caminho_ui = Path(__file__).parent / "telas/janela_atacarejo.ui"
+ui_file = QFile(str(caminho_ui))
+
+if not ui_file.open(QFile.ReadOnly):
+    raise RuntimeError(f"Não foi possível abrir {caminho_ui}: {ui_file.errorString()}")
 
 app = QApplication(sys.argv)
-janela = QUiLoader().load("telas/janela_atacarejo.ui")
+janela = QUiLoader().load(ui_file)
 
 atacarejo = Atacarejo("Atacarejo Bom Preço")
 atacarejo.carregar_produtos()  # TODO: avisar quantas linhas foram ignoradas
