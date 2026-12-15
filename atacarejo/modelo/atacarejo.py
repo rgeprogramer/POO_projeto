@@ -15,7 +15,6 @@ class Atacarejo:
         self.linhas_ignoradas = 0
         self.carregar_produtos()
 
-    # ---------- produtos ----------
     def cadastrar_produto(self, produto):
         codigo = produto.get_codigo()
         if codigo in self.__produtos:
@@ -29,8 +28,7 @@ class Atacarejo:
         return self.__produtos[codigo]
 
     def remover_produto(self, codigo):
-        self.buscar_produto(codigo)  # lança se não existir
-        del self.__produtos[codigo]
+        self.buscar_produto(codigo)  
         self.salvar_produtos()
 
     def listar_produtos(self):
@@ -41,7 +39,7 @@ class Atacarejo:
         return [p for p in self.__produtos.values()
                 if texto in p.get_nome().lower()]
 
-    # ---------- vendas ----------
+    
     def nova_venda(self):
         return Venda(self.qtd_vendas() + 1)
 
@@ -70,19 +68,19 @@ class Atacarejo:
                     try:
                         total += float(campos[3])
                     except (IndexError, ValueError):
-                        pass  # linha estragada não entra na soma
+                        pass  
         except FileNotFoundError:
             return 0.0
         return total
 
-    # ---------- arquivos ----------
+    
     def salvar_produtos(self):
         with open(self.ARQ_PRODUTOS, "w", encoding="utf-8") as arq:
             for produto in self.__produtos.values():
                 arq.write(produto.para_linha() + "\n")
 
     def carregar_produtos(self):
-        #Carrega produtos.txt. Devolve quantas linhas foram ignoradas.
+        
         self.__produtos = {}
         self.linhas_ignoradas = 0
         codigos_lidos = set()
@@ -104,13 +102,13 @@ class Atacarejo:
                                 codigo, nome, float(preco), float(campos[4]))
                         else:
                             raise ValueError("tipo desconhecido")
-                    except Exception:  # linha estragada: pula e continua
+                    except Exception:  
                         self.linhas_ignoradas += 1
                         continue
                     codigos_lidos.add(codigo)
                     self.__produtos[codigo] = produto
         except FileNotFoundError:
-            pass  # primeira execução: começa vazio
+            pass  
         return self.linhas_ignoradas
 
     def salvar_venda(self, venda):

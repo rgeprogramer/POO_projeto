@@ -64,19 +64,19 @@ class ProdutoVarejo(Produto):
         return "varejo"
 
 
-# Herança: ProdutoAtacado é um Produto
+
 class ProdutoAtacado(Produto):
-    # Quantidade mínima para ganhar o preço de atacado
+    
     QTD_ATACADO = 6
 
     def __init__(self, codigo, nome, preco, preco_atacado):
-        # A classe mãe guarda o código, o nome e o preço
+        
         super().__init__(codigo, nome, preco)
-        # O preço de atacado precisa ser um número maior que zero
+        
         if not isinstance(preco_atacado, (int, float)) or preco_atacado <= 0:
             raise ValorInvalidoError(
                 preco_atacado, f"Preço de atacado inválido: {preco_atacado}")
-        # E precisa ser menor que o preço normal
+        
         if preco_atacado >= preco:
             raise ValorInvalidoError(
                 preco_atacado,
@@ -84,20 +84,20 @@ class ProdutoAtacado(Produto):
                 f"(precisa ser menor que {preco})")
         self.__preco_atacado = preco_atacado
 
-    # Polimorfismo: mesmo método do varejo, com outra regra
+    
     def calcular_valor(self, q):
-        # Mesma validação de quantidade
+        
         if not isinstance(q, int) or q < 1:
             raise QuantidadeInvalidaError(q)
-        # A partir de 6 unidades usa o preço de atacado
+        
         if q >= self.QTD_ATACADO:
             return self.__preco_atacado * q
-        # Abaixo disso, preço normal
+        
         return self.get_preco() * q
 
     def tipo(self):
         return "atacado"
 
     def para_linha(self):
-        # Reaproveita a linha da mãe e acrescenta o preço de atacado
+        
         return f"{super().para_linha()};{self.__preco_atacado}"
